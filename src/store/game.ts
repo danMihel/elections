@@ -63,12 +63,9 @@ export const useGameStore = defineStore('game', () => {
     const steps = Math.floor(pendingMinutes / STEP_MINUTES)
     if (steps > 0) {
       pendingMinutes -= steps * STEP_MINUTES
-      const pollsBefore = state.value.polls.length
       state.value = advance(state.value, steps * STEP_MINUTES)
-      // автопауза: итоги выборов или недельный опрос (утро понедельника); ежедневные опросы игру не останавливают
-      const newPolls = state.value.polls.slice(pollsBefore)
-      const weekly = newPolls.some((p) => p.day > 1 && (p.day - 1) % DAYS_PER_WEEK === 0)
-      if (state.value.result || weekly) return setSpeed(0)
+      // автопауза — только на итоги выборов; в остальное время останавливает сам игрок
+      if (state.value.result) return setSpeed(0)
     }
     frame = requestAnimationFrame(loop)
   }
