@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Цвета и шрифт игры: используются в классах вида bg-panel, text-muted, border-line */
+@theme {
+  --color-bg: #0b1220;
+  --color-panel: #111a2e;
+  --color-panel-2: #172340;
+  --color-line: #24345a;
+  --color-muted: #8b9bb8;
+  --color-accent: #3b82f6;
+  --font-sans: "Roboto Condensed", system-ui, sans-serif;
+}
+
+@utility panel {
+  background-color: color-mix(in srgb, var(--color-panel) 92%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  user-select: none;
+}

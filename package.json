@@ -1,0 +1,51 @@
+{
+  "name": "vybory-2026",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Симулятор предвыборной кампании",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "balance": "vitest run src/sim/balance.test.ts --silent=false",
+    "app:dev": "concurrently -k -n vite,app \"vite\" \"wait-on tcp:5173 && electron . --dev\"",
+    "app": "vite build && electron .",
+    "package": "vite build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.vybory2026.game",
+    "productName": "Vybory 2026",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "^5.3.0",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14",
+    "wait-on": "^9.5.1"
+  }
+}
